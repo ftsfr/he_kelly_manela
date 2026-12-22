@@ -6,7 +6,8 @@ List of datasets:
 
 - ftsfr_he_kelly_manela_factors_monthly: monthly factors from He, Kelly, and Manela (2017)
 - ftsfr_he_kelly_manela_factors_daily: daily factors from He, Kelly, and Manela (2017)
-- ftsfr_he_kelly_manela_all: all factors from He, Kelly, and Manela (2017)
+- ftsfr_he_kelly_manela_all: the same monthly factors over the paper's original sample
+  (1970-01 to 2012-12), a subset of the monthly table. It holds no test assets.
 """
 
 import chartbook
@@ -26,14 +27,13 @@ he_kelly_manela_all = pull_he_kelly_manela.load_he_kelly_manela_all(data_dir=DAT
 
 def convert_intermediary_to_long_format(df):
     """
-    Convert intermediary columns from wide to long format.
+    Convert the two return-like intermediary columns from wide to long format.
 
     Parameters:
     -----------
     df : pd.DataFrame
-        DataFrame with columns: date, intermediary_capital_ratio,
-        intermediary_capital_risk_factor, intermediary_value_weighted_investment_return,
-        intermediary_leverage_ratio_squared
+        DataFrame with columns: date, intermediary_capital_risk_factor,
+        intermediary_value_weighted_investment_return. Other columns are ignored.
 
     Returns:
     --------
@@ -42,10 +42,10 @@ def convert_intermediary_to_long_format(df):
         where unique_id contains the variable names, ds contains dates, and y contains values
     """
     # Define the columns to convert to long format. Only the two return-like
-    # factors are kept; the state-variable level series
-    # (intermediary_capital_ratio, intermediary_leverage_ratio_squared) are
-    # excluded because their level scale dominates pooled R-squared in the
-    # forecasting panel (mirrors ftsfr monorepo commit 0742e01).
+    # factors are kept. The two state variables are excluded: the scale of
+    # intermediary_leverage_ratio_squared dominates pooled R-squared in the
+    # forecasting panel, and intermediary_capital_ratio is a persistent level
+    # (mirrors ftsfr monorepo commit 0742e01). Both stay in the raw CSV files.
     value_columns = [
         "intermediary_capital_risk_factor",
         "intermediary_value_weighted_investment_return",

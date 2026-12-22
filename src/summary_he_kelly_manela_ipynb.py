@@ -36,7 +36,8 @@ warnings.filterwarnings("ignore")
 We have three datasets:
 1. **Monthly factors**: Core intermediary capital risk factors at monthly frequency
 2. **Daily factors**: Core intermediary capital risk factors at daily frequency
-3. **All factors and test assets**: Extended dataset including test portfolios
+3. **Monthly factors, original sample**: The same monthly factors for 1970-01 to 2012-12 only, a subset of the first
+   table (no test assets)
 """
 
 # %%
@@ -52,20 +53,22 @@ print(f"Daily factors shape: {daily_df.shape}")
 daily_df.head()
 
 # %%
-# Load all factors and test assets
+# Load the monthly factors over the original sample
 all_df = pd.read_parquet(DATA_DIR / "ftsfr_he_kelly_manela_all.parquet")
-print(f"All factors shape: {all_df.shape}")
+print(f"Original-sample factors shape: {all_df.shape}")
 all_df.head()
 
 # %%
 """
 ## Summary Statistics - Monthly Factors
 
-The monthly dataset contains four key factors:
-- `intermediary_capital_ratio`: Capital ratio of primary dealers
-- `intermediary_capital_risk_factor`: Innovation in capital ratio (the risk factor)
-- `intermediary_value_weighted_investment_return`: Value-weighted investment return
-- `intermediary_leverage_ratio_squared`: Squared leverage ratio
+The monthly dataset contains two factors, both in decimals:
+- `intermediary_capital_risk_factor`: AR(1) innovation in the primary dealers' market capital ratio, divided by the lagged ratio (a growth rate, not a level)
+- `intermediary_value_weighted_investment_return`: Value-weighted equity return on the primary dealers' holding companies (apparently not net of the risk-free rate)
+
+The posted files also hold two level series, `intermediary_capital_ratio` and `intermediary_leverage_ratio_squared`.
+They are left out on purpose: the squared leverage ratio would dominate a forecasting panel by scale, and the capital
+ratio is a persistent level. The source changes from CRSP/Compustat and Datastream to Bloomberg in January 2013.
 """
 
 # %%
@@ -84,7 +87,7 @@ summary_stats
 """
 
 # %%
-fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 axes = axes.flatten()
 
 factors = monthly_wide.columns.tolist()
@@ -169,7 +172,7 @@ print(daily_wide.isnull().sum())
 """
 
 # %%
-fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 axes = axes.flatten()
 
 for i, factor in enumerate(factors):

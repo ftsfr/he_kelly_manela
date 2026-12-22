@@ -107,6 +107,7 @@ def task_format():
         ],
         "file_dep": [
             f"./src/create_ftsfr_datasets.py",
+            f"./src/pull_he_kelly_manela.py",
             DATA_DIR / "He_Kelly_Manela_Factors_monthly.csv",
             DATA_DIR / "He_Kelly_Manela_Factors_daily.csv",
             DATA_DIR / "He_Kelly_Manela_Factors_And_Test_Assets_monthly.csv",
@@ -121,6 +122,7 @@ notebook_tasks = {
         "file_dep": [
             DATA_DIR / "ftsfr_he_kelly_manela_factors_monthly.parquet",
             DATA_DIR / "ftsfr_he_kelly_manela_factors_daily.parquet",
+            DATA_DIR / "ftsfr_he_kelly_manela_all.parquet",
         ],
         "targets": [],
     },
