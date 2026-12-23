@@ -190,58 +190,6 @@ Values are decimals (0.01 is 1%). One fixed set of AR(1) coefficients is used fo
 `ds` is the first day of the month, while the value covers the whole month and is known only at its end. Convert before joining with tables that use month-end dates. The data come from CRSP/Compustat and Datastream.
 """
 
-[dataframes.he_kelly_manela_factors_and_test_assets_monthly]
-name = "he_kelly_manela_factors_and_test_assets_monthly"
-description = "The factors and test assets of He, Kelly, and Manela (2017), as posted by the authors"
-sources = [
-    "he_kelly_manela",
-]
-providers = [
-    "Asaf Manela",
-]
-contact_required = [
-    "no",
-]
-pre_approved = [
-    "No",
-]
-provider_links = [
-    "https://asaf.manela.org/papers/hkm/intermediarycapitalrisk/",
-]
-tags = [
-    "factors",
-    "intermediary",
-    "test_assets",
-]
-access_types = [
-    "Public",
-]
-license = "Free for non-commercial use, with citation (authors' readme)"
-restrictions = "Non-commercial use only"
-pull_method = "Downloaded from Asaf Manela's website"
-path = "./_data/He_Kelly_Manela_Factors_And_Test_Assets_monthly.csv"
-docs = """
-## Factors and Test Assets, Monthly
-
-The authors' file, unchanged: one row per month from January 1970 to December 2012 and one
-column per series. Pipelines that replicate a group of test assets read this table to check
-their own portfolios.
-
-| Columns | Description |
-|--------|-------------|
-| yyyymm | Month |
-| intermediary_* | The intermediary capital ratio, its risk factor, the investment return and squared leverage |
-| mkt_rf, smb, hml, rf | Fama-French factors and the riskfree rate |
-| FF25_*, US_bonds_*, Sov_bonds_*, Options_*, CDS_*, Commod_*, FX_* | Test assets, by asset class |
-| All_* | All test assets together |
-
-Values are decimals (0.01 is 1%).
-
-### Reference
-
-He, Kelly, and Manela (2017)
-"""
-
 [charts.hkm_factors_replication]
 name = "Intermediary Capital Risk Factors"
 description = "Monthly intermediary capital risk factors from He, Kelly, and Manela (2017)"
