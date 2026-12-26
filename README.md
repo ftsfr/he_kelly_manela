@@ -2,6 +2,8 @@
 
 The intermediary capital risk factors that He, Kelly, and Manela (2017) publish, monthly from 1970 and daily from 2000, to the end of 2018.
 
+**Replication.** These are the authors' own series, with their values unchanged (see the [replication notes](docs_src/replication_notes.md#how-the-factors-are-built-and-what-to-watch-for)).
+
 ## What you get
 
 | File in `_data/` | Content |
