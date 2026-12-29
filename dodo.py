@@ -224,6 +224,6 @@ def task_generate_pipeline_site():
             "chartbook docs build -f",
         ],
         "targets": ["docs/index.html"],
-        "file_dep": ["chartbook.toml", *DATAFRAME_DOCS, OUTPUT_DIR / "hkm_factors_replication.html", *notebook_files],
+        "file_dep": ["chartbook.toml", "docs_src/replication_notes.md", *DATAFRAME_DOCS, OUTPUT_DIR / "hkm_factors_replication.html", *notebook_files],
         "task_dep": ["generate_charts"],
     }

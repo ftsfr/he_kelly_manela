@@ -22,6 +22,11 @@ description = "Summary statistics and visualization of He-Kelly-Manela factor da
 path = "_output/summary_he_kelly_manela_ipynb.ipynb"
 publish = true
 
+[notes.replication_notes]
+name = "Replication notes"
+description = "Method, comparisons with the papers or the source, and limits of the data"
+path = "./docs_src/replication_notes.md"
+
 [dataframes.ftsfr_he_kelly_manela_factors_monthly]
 name = "ftsfr_he_kelly_manela_factors_monthly"
 description = "Monthly intermediary capital risk factors from He, Kelly, and Manela (2017)"
