@@ -19,7 +19,7 @@ capital ratio is a persistent level rather than a return-like series. Both are i
 This pipeline reformats the authors' posted series. It does not rebuild them.
 
 - **Capital ratio** (paper, section 3.1.1): total market equity of the primary dealers' holding companies, divided
-  by total market equity plus book debt.
+  by total market equity plus book debt. The authors' readme defines book debt as book assets minus book equity.
 - **Capital risk factor**: the innovation from an AR(1) of the ratio, divided by the lagged ratio. One
   fixed set of AR(1) coefficients is used for all dates, not updated through time, so the factor was not known in
   real time. The monthly file keeps the paper's coefficients after 2012. The daily factor uses different ones, close to
