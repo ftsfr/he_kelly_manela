@@ -89,6 +89,7 @@ def task_pull():
             DATA_DIR / "He_Kelly_Manela_Factors_monthly.csv",
             DATA_DIR / "He_Kelly_Manela_Factors_daily.csv",
             DATA_DIR / "He_Kelly_Manela_Factors_And_Test_Assets_monthly.csv",
+            DATA_DIR / "He_Kelly_Manela_Factors_And_Test_Assets.csv",
         ],
         "file_dep": [
             f"./src/pull_he_kelly_manela.py",
@@ -116,6 +117,38 @@ def task_format():
             DATA_DIR / "He_Kelly_Manela_Factors_And_Test_Assets_monthly.csv",
         ],
         "clean": [],
+    }
+
+
+def task_compare_to_papers():
+    """Compute Tables 4 and 5 of the paper from the posted data."""
+    return {
+        "actions": ["python src/compare_to_papers.py"],
+        "file_dep": [
+            "src/compare_to_papers.py",
+            DATA_DIR / "He_Kelly_Manela_Factors_And_Test_Assets.csv",
+        ],
+        "targets": [OUTPUT_DIR / "hkm_tables_4_and_5.csv"],
+        "verbosity": 2,
+    }
+
+
+def task_test():
+    """Check the authors' files, the datasets and the tables."""
+    return {
+        "actions": ["python -m pytest -q"],
+        "file_dep": [
+            *sorted(Path("src").glob("*.py")),
+            *sorted(Path("tests").glob("*.py")),
+            DATA_DIR / "He_Kelly_Manela_Factors_monthly.csv",
+            DATA_DIR / "He_Kelly_Manela_Factors_daily.csv",
+            DATA_DIR / "He_Kelly_Manela_Factors_And_Test_Assets_monthly.csv",
+            DATA_DIR / "He_Kelly_Manela_Factors_And_Test_Assets.csv",
+            DATA_DIR / "ftsfr_he_kelly_manela_factors_monthly.parquet",
+            DATA_DIR / "ftsfr_he_kelly_manela_factors_daily.parquet",
+            DATA_DIR / "ftsfr_he_kelly_manela_all.parquet",
+        ],
+        "verbosity": 2,
     }
 
 
