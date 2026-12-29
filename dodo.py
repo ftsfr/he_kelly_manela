@@ -14,6 +14,9 @@ OUTPUT_DIR = BASE_DIR / "_output"
 DATAFRAME_DOCS = sorted(Path("docs_src/dataframes").glob("*.md"))
 OS_TYPE = "nix" if platform.system() != "Windows" else "windows"
 
+# A download that fails stops only the tasks that need it.
+DOIT_CONFIG = {"continue": True}
+
 
 ## Helpers for handling Jupyter Notebook tasks
 os.environ["PYDEVD_DISABLE_FILE_VALIDATION"] = "1"
@@ -80,8 +83,8 @@ def task_config():
     }
 
 
-def task_pull():
-    """Pull He-Kelly-Manela factor data"""
+def task_pull_hkm():
+    """Pull the factors and test assets of He, Kelly and Manela from Manela's website (public)."""
     return {
         "actions": [
             f"python ./src/pull_he_kelly_manela.py",
@@ -96,6 +99,7 @@ def task_pull():
             f"./src/pull_he_kelly_manela.py",
         ],
         "clean": [],
+        "task_dep": ["config"],
     }
 
 
@@ -142,6 +146,7 @@ def task_test():
             *sorted(Path("src").glob("*.py")),
             *sorted(Path("tests").glob("*.py")),
             "chartbook.toml",
+            "dodo.py",
             *DATAFRAME_DOCS,
             DATA_DIR / "He_Kelly_Manela_Factors_monthly.csv",
             DATA_DIR / "He_Kelly_Manela_Factors_daily.csv",
