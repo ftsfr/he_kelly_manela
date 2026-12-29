@@ -76,9 +76,10 @@ sources and with our own reconstructions. The Parquet files written by this pipe
   posted returns have the sign expected for a seller: for example, they are negative on average in October and November
   2008.
 - **The riskiest CDS portfolios may leave out large losses.** `CDS_20` has the widest spreads and still loses only 1.9%
-  in October 2008, less than each of `CDS_11`-`CDS_19` (2.3% to 6.1%). The cds_returns replication gets returns like
-  these only if quotes above about 6% are dropped on the day they appear. The paper does not mention such a rule. We
-  infer it from the returns, and another version of the Markit data could have the same effect.
+  in October 2008, less than each of `CDS_11`-`CDS_19` (2.3% to 6.1%). The cds_returns replication gets
+  returns like these only if some losses are left out, for example by dropping every company whose spread is above 10%
+  on any day of the sample. The paper does not mention such a rule. We infer it from the returns, and another version of
+  the Markit data could have the same effect.
 - **Bonds.** `US_bonds_01`-`US_bonds_10` are the Treasury portfolios, and `US_bonds_11`-`US_bonds_20` are the corporate
   ones (inferred; the file does not label them). The Treasury columns start in 1971-02 and are then blank in 12 months:
   1971-03, 1971-04, 1973-08 to 1973-10, 1974-02 to 1974-07 and 1974-11.
