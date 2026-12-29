@@ -75,11 +75,12 @@ sources and with our own reconstructions. The Parquet files written by this pipe
   describes, and with the change measured as today's spread minus yesterday's, that term should be subtracted. The
   posted returns have the sign expected for a seller: for example, they are negative on average in October and November
   2008.
-- **The riskiest CDS portfolios may leave out large losses.** `CDS_20` has the widest spreads and still loses only 1.9%
-  in October 2008, less than each of `CDS_11`-`CDS_19` (2.3% to 6.1%). The cds_returns replication gets
-  returns like these only if some losses are left out, for example by dropping every company whose spread is above 10%
-  on any day of the sample. The paper does not mention such a rule. We infer it from the returns, and another version of
-  the Markit data could have the same effect.
+- **The riskiest CDS portfolios may leave out large losses.** The mean correlation of the posted returns with our own
+  portfolios is 0.89, but ours have larger losses: the volatility of our `CDS_20` is 1.7 times the posted one. We get close
+  to the posted volatility only if some losses are left out, for example with quotes above a spread of 6%. The paper does not
+  mention such a rule. We infer it from the returns, and another version of the Markit data could have the same effect. See the
+  [replication notes](https://github.com/ftsfr/cds_returns/blob/main/docs_src/replication_notes.md#comparison-with-he-kelly-and-manela-2017)
+  of cds_returns.
 - **Bonds.** `US_bonds_01`-`US_bonds_10` are the Treasury portfolios, and `US_bonds_11`-`US_bonds_20` are the corporate
   ones (inferred; the file does not label them). The Treasury columns start in 1971-02 and are then blank in 12 months:
   1971-03, 1971-04, 1973-08 to 1973-10, 1974-02 to 1974-07 and 1974-11.
