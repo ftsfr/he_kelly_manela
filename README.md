@@ -19,6 +19,7 @@ Columns: `unique_id`, `ds` (date) and `y` (decimal). Each file has two series: `
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/). No account is required.
 
 ```bash
+uv tool install chartbook-cli  # once, for every project
 git clone https://github.com/ftsfr/he_kelly_manela.git
 cd he_kelly_manela
 uv run doit
